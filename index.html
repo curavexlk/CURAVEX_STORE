@@ -34,7 +34,7 @@
     .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       flex-shrink: 0;
       background: transparent;
@@ -42,32 +42,28 @@
       padding: 0;
     }
 
+    /* Matched to stacked brand-name + brand-tld height */
     .site-logo {
-      height: 44px;
+      height: 56px;
       width: auto;
-      max-width: 160px;
+      max-width: 180px;
       object-fit: contain;
       background: transparent;
       mix-blend-mode: lighten;
       display: block;
     }
 
-    @media (max-width: 600px) {
-      .site-logo {
-        height: 36px;
-      }
-    }
-
     .brand-wordmark {
       display: flex;
       flex-direction: column;
+      justify-content: center;
       line-height: 1;
     }
 
     .brand-name {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       font-weight: 800;
-      font-size: 22px;
+      font-size: 28px;
       color: #ffffff;
       letter-spacing: -0.02em;
     }
@@ -75,9 +71,21 @@
     .brand-tld {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 14px;
       color: #F2992E;
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .site-logo {
+        height: 44px;
+      }
+      .brand-name {
+        font-size: 22px;
+      }
+      .brand-tld {
+        font-size: 12px;
+      }
     }
 
     .offer-ticker-track {
@@ -93,6 +101,25 @@
 
     #cartDrawer {
       transition: transform 0.25s ease-out;
+    }
+
+    /* Product modal image zoom */
+    .zoom-stage {
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .zoom-stage.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .zoom-stage img {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+
+    .zoom-stage.is-zoomed img {
+      transform: scale(2.2);
     }
   </style>
 </head>
@@ -130,9 +157,9 @@
     </div>
   </div>
 
-  <!-- Header (static / non-sticky, frameless logo) -->
+  <!-- Header (static / non-sticky, frameless logo matched to wordmark height) -->
   <header class="site-header text-white z-30">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
       <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
         <img src="./LOGO.png" alt="Curavex.lk Logo" class="site-logo" />
         <span class="brand-wordmark">
@@ -347,7 +374,7 @@
     </div>
   </section>
 
-  <!-- Footer (frameless logo) -->
+  <!-- Footer (frameless logo matched to wordmark height) -->
   <footer class="site-header text-slate-400 py-7 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
@@ -397,13 +424,20 @@
     </div>
   </aside>
 
-  <!-- Product Detail Modal -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-navy-950/75 flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeProductModal()">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border border-slate-200 shadow-2xl">
-      <div class="relative bg-slate-100 h-60 sm:h-72 flex items-center justify-center">
-        <img id="modalImage" src="" alt="" class="w-full h-full object-contain p-3" />
-        <button type="button" onclick="closeProductModal()" class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-navy-900/85 text-white font-bold">✕</button>
+  <!-- Product Detail Modal (with multi-image gallery + click-to-zoom) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-navy-950/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden border border-slate-200 shadow-2xl my-auto">
+      <div id="modalZoomStage" class="zoom-stage relative bg-slate-100 h-64 sm:h-80 flex items-center justify-center select-none" onclick="toggleImageZoom(event)" onmousemove="panZoomImage(event)">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-contain p-3 pointer-events-none" />
+        <button type="button" onclick="event.stopPropagation(); closeProductModal();" class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-navy-900/85 text-white font-bold">✕</button>
+        <button id="modalZoomBtn" type="button" onclick="event.stopPropagation(); toggleImageZoom(event);" class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-navy-900/85 text-white text-xs font-semibold">Zoom In</button>
+        <button id="modalPrevBtn" type="button" onclick="event.stopPropagation(); stepModalImage(-1);" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/75 hover:bg-navy-900 text-white font-bold">‹</button>
+        <button id="modalNextBtn" type="button" onclick="event.stopPropagation(); stepModalImage(1);" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/75 hover:bg-navy-900 text-white font-bold">›</button>
       </div>
+
+      <!-- Thumbnail strip -->
+      <div id="modalThumbs" class="hidden px-4 pt-3 flex items-center gap-2 overflow-x-auto bg-white"></div>
+
       <div class="p-5 space-y-3">
         <div class="flex items-center justify-between">
           <span id="modalCategory" class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-tealbrand-50 text-tealbrand-700"></span>
@@ -752,6 +786,8 @@
 
     let activeCategory = "All";
     let cart = [];
+    let modalImages = [];
+    let modalImageIndex = 0;
 
     function formatLKR(amount) {
       return "Rs. " + Number(amount || 0).toLocaleString("en-LK");
@@ -845,11 +881,13 @@
 
       grid.innerHTML = list.map((p) => {
         const disc = getDiscountPercent(p);
+        const count = (p.images && p.images.length) ? p.images.length : 1;
         return `
           <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
             <button type="button" onclick="openProductModal('${p.id}')" class="bg-slate-100 h-44 p-3 flex items-center justify-center relative">
               <img src="${p.image || FALLBACK_IMAGE}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${p.name}" class="w-full h-full object-contain" />
               ${disc ? `<span class="absolute top-2 left-2 bg-amberbrand-500 text-navy-950 text-[10px] font-extrabold px-2 py-0.5 rounded">-${disc}%</span>` : ""}
+              ${count > 1 ? `<span class="absolute bottom-2 right-2 bg-navy-900/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded">${count} photos</span>` : ""}
             </button>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
               <div>
@@ -952,11 +990,80 @@
       document.getElementById("cartDrawer").classList.add("translate-x-full");
     }
 
+    /* Multi-image gallery & zoom */
+    function resetModalZoom() {
+      const stage = document.getElementById("modalZoomStage");
+      const img = document.getElementById("modalImage");
+      const btn = document.getElementById("modalZoomBtn");
+      stage.classList.remove("is-zoomed");
+      img.style.transformOrigin = "center center";
+      btn.textContent = "Zoom In";
+    }
+
+    function toggleImageZoom(event) {
+      const stage = document.getElementById("modalZoomStage");
+      const btn = document.getElementById("modalZoomBtn");
+      const willZoom = !stage.classList.contains("is-zoomed");
+      stage.classList.toggle("is-zoomed", willZoom);
+      btn.textContent = willZoom ? "Zoom Out" : "Zoom In";
+      if (willZoom && event) panZoomImage(event);
+      else document.getElementById("modalImage").style.transformOrigin = "center center";
+    }
+
+    function panZoomImage(event) {
+      const stage = document.getElementById("modalZoomStage");
+      if (!stage.classList.contains("is-zoomed")) return;
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+      document.getElementById("modalImage").style.transformOrigin = `${x}% ${y}%`;
+    }
+
+    function setModalImage(index) {
+      if (!modalImages.length) return;
+      modalImageIndex = (index + modalImages.length) % modalImages.length;
+      const img = document.getElementById("modalImage");
+      img.src = modalImages[modalImageIndex] || FALLBACK_IMAGE;
+      resetModalZoom();
+      document.querySelectorAll("#modalThumbs button").forEach((b, i) => {
+        b.className = `w-14 h-14 shrink-0 rounded-lg border-2 p-1 bg-slate-50 ${
+          i === modalImageIndex ? "border-amberbrand-500" : "border-slate-200 hover:border-slate-400"
+        }`;
+      });
+    }
+
+    function stepModalImage(delta) {
+      setModalImage(modalImageIndex + delta);
+    }
+
     function openProductModal(productId) {
       const p = PRODUCTS.find((item) => item.id === productId);
       if (!p) return;
+
+      modalImages = (Array.isArray(p.images) && p.images.length) ? p.images : [p.image || FALLBACK_IMAGE];
+      const thumbs = document.getElementById("modalThumbs");
+      const prevBtn = document.getElementById("modalPrevBtn");
+      const nextBtn = document.getElementById("modalNextBtn");
+
+      if (modalImages.length > 1) {
+        prevBtn.classList.remove("hidden");
+        nextBtn.classList.remove("hidden");
+        thumbs.classList.remove("hidden");
+        thumbs.innerHTML = modalImages.map((src, i) => `
+          <button type="button" onclick="setModalImage(${i})" class="w-14 h-14 shrink-0 rounded-lg border-2 p-1 bg-slate-50 border-slate-200">
+            <img src="${src}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${p.name} view ${i + 1}" class="w-full h-full object-contain" />
+          </button>
+        `).join("");
+      } else {
+        prevBtn.classList.add("hidden");
+        nextBtn.classList.add("hidden");
+        thumbs.classList.add("hidden");
+        thumbs.innerHTML = "";
+      }
+
+      setModalImage(0);
+
       const disc = getDiscountPercent(p);
-      document.getElementById("modalImage").src = p.image || FALLBACK_IMAGE;
       document.getElementById("modalCategory").textContent = p.category;
       document.getElementById("modalDiscountBadge").textContent = disc ? `${disc}% OFF` : "COD";
       document.getElementById("modalTitle").textContent = p.name;
@@ -971,6 +1078,7 @@
     }
 
     function closeProductModal() {
+      resetModalZoom();
       document.getElementById("productModal").classList.add("hidden");
     }
 
