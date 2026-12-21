@@ -26,69 +26,102 @@
     };
   </script>
   <style>
-  .brand-lockup {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    flex-shrink: 0;
-  }
-  .logo-outline-box {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    background-color: #07172b;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-  }
-  .logo-outline-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    mix-blend-mode: lighten;
-  }
-  @media (max-width: 600px) {
-    .logo-outline-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    .site-header {
+      background-color: #07172b;
+      border-bottom: 1px solid rgba(30, 70, 110, 0.55);
     }
-  }
-  .brand-wordmark {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-  }
-  .brand-name {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-weight: 800;
-    font-size: 24px;
-    color: #ffffff;
-    letter-spacing: -0.02em;
-  }
-  .brand-tld {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: #F2992E;
-    margin-top: 3px;
-  }
-</style>
 
-<a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
-  <span class="logo-outline-box">
-    <img src="./logo_only.png" alt="Curavex.lk Logo" />
-  </span>
-  <span class="brand-wordmark">
-    <span class="brand-name">curavex</span>
-    <span class="brand-tld">.lk</span>
-  </span>
-</a>
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
 
+    /* Matched to stacked brand-name + brand-tld height */
+    .site-logo {
+      height: 56px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      background: transparent;
+      mix-blend-mode: lighten;
+      display: block;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tld {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #F2992E;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .site-logo {
+        height: 44px;
+      }
+      .brand-name {
+        font-size: 22px;
+      }
+      .brand-tld {
+        font-size: 12px;
+      }
+    }
+
+    .offer-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: offerTickerScroll 28s linear infinite;
+    }
+
+    @keyframes offerTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    #cartDrawer {
+      transition: transform 0.25s ease-out;
+    }
+
+    /* Product modal image zoom */
+    .zoom-stage {
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .zoom-stage.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .zoom-stage img {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+
+    .zoom-stage.is-zoomed img {
+      transform: scale(2.2);
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-amberbrand-500 selection:text-navy-950">
 
@@ -124,11 +157,15 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="site-header text-white sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
-      <a href="index.html" class="brand-link" aria-label="Curavex.lk home">
-        <img src="./LOGO.png" alt="Curavex.lk Logo" class="site-logo" />
+  <!-- Header (static / non-sticky, frameless logo matched to wordmark height) -->
+  <header class="site-header text-white z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
+        <img src="./logo_only.png" alt="Curavex.lk Logo" class="site-logo" />
+        <span class="brand-wordmark">
+          <span class="brand-name">curavex</span>
+          <span class="brand-tld">.lk</span>
+        </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -337,11 +374,15 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Footer (frameless logo matched to wordmark height) -->
   <footer class="site-header text-slate-400 py-7 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <a href="index.html" class="brand-link" aria-label="Curavex.lk home">
+      <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
         <img src="./logo_only.png" alt="Curavex.lk Logo" class="site-logo" />
+        <span class="brand-wordmark">
+          <span class="brand-name">curavex</span>
+          <span class="brand-tld">.lk</span>
+        </span>
       </a>
       <div class="text-center sm:text-right">
         <div>WhatsApp: +94 75 403 9012 • Phone: +94 76 380 6102</div>
@@ -383,13 +424,20 @@
     </div>
   </aside>
 
-  <!-- Product Detail Modal -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-navy-950/75 flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeProductModal()">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden border border-slate-200 shadow-2xl">
-      <div class="relative bg-slate-100 h-60 sm:h-72 flex items-center justify-center">
-        <img id="modalImage" src="" alt="" class="w-full h-full object-contain p-3" />
-        <button type="button" onclick="closeProductModal()" class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-navy-900/85 text-white font-bold">✕</button>
+  <!-- Product Detail Modal (with multi-image gallery + click-to-zoom) -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-navy-950/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden border border-slate-200 shadow-2xl my-auto">
+      <div id="modalZoomStage" class="zoom-stage relative bg-slate-100 h-64 sm:h-80 flex items-center justify-center select-none" onclick="toggleImageZoom(event)" onmousemove="panZoomImage(event)">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-contain p-3 pointer-events-none" />
+        <button type="button" onclick="event.stopPropagation(); closeProductModal();" class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-navy-900/85 text-white font-bold">✕</button>
+        <button id="modalZoomBtn" type="button" onclick="event.stopPropagation(); toggleImageZoom(event);" class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-navy-900/85 text-white text-xs font-semibold">Zoom In</button>
+        <button id="modalPrevBtn" type="button" onclick="event.stopPropagation(); stepModalImage(-1);" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/75 hover:bg-navy-900 text-white font-bold">‹</button>
+        <button id="modalNextBtn" type="button" onclick="event.stopPropagation(); stepModalImage(1);" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy-900/75 hover:bg-navy-900 text-white font-bold">›</button>
       </div>
+
+      <!-- Thumbnail strip -->
+      <div id="modalThumbs" class="hidden px-4 pt-3 flex items-center gap-2 overflow-x-auto bg-white"></div>
+
       <div class="p-5 space-y-3">
         <div class="flex items-center justify-between">
           <span id="modalCategory" class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-tealbrand-50 text-tealbrand-700"></span>
@@ -737,98 +785,123 @@
 ];
 
     let activeCategory = "All";
-    let cart = JSON.parse(localStorage.getItem(STORE_CONFIG.cartStorageKey) || "[]");
+    let cart = [];
+    let modalImages = [];
+    let modalImageIndex = 0;
 
-    const formatLKR = (n) => `Rs. ${Number(n || 0).toLocaleString("en-LK")}`;
+    function formatLKR(amount) {
+      return "Rs. " + Number(amount || 0).toLocaleString("en-LK");
+    }
 
-    function getDiscountPct(p) {
+    function getDiscountPercent(p) {
       if (!p.compareAtPrice || p.compareAtPrice <= p.price) return 0;
       return Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100);
     }
 
-    function getProductBullets(p) {
-      if (Array.isArray(p.bullets) && p.bullets.length) return p.bullets;
-      if (typeof p.description === "string" && p.description.trim()) {
-        return p.description.split(/[.•\n]+/).map((s) => s.trim()).filter(Boolean).slice(0, 4);
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORE_CONFIG.cartStorageKey);
+        cart = raw ? JSON.parse(raw) : [];
+      } catch {
+        cart = [];
       }
-      return ["Quality checked before dispatch", "Islandwide Cash on Delivery"];
     }
 
-    function getCartTotals() {
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const delivery = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR ? 0 : STORE_CONFIG.deliveryFeeLKR;
-      return { count, subtotal, delivery, total: subtotal + delivery };
+    function saveCart() {
+      try {
+        localStorage.setItem(STORE_CONFIG.cartStorageKey, JSON.stringify(cart));
+      } catch {}
     }
 
-    function filterByCategory(cat) {
-      activeCategory = cat;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    function updateWhatsAppLinks() {
+      const base = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=`;
+      const generalMsg = encodeURIComponent("Hello curavex.lk, I would like to inquire about your products.");
+      ["headerWhatsAppLink", "midBannerWhatsApp", "supportWhatsAppRow", "checkoutWhatsAppBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = base + generalMsg;
+      });
+    }
+
+    function filterByCategory(category) {
+      activeCategory = category;
       document.querySelectorAll(".category-tab").forEach((btn) => {
-        const isActive = btn.dataset.category === cat;
+        const active = btn.dataset.category === category;
         btn.className = `category-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold ${
-          isActive ? "bg-navy-900 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+          active ? "bg-navy-900 text-white" : "bg-slate-100 text-slate-700"
         }`;
       });
       renderProducts();
     }
 
     function resetFilters() {
-      document.getElementById("productSearchInput").value = "";
-      document.getElementById("sortSelect").value = "featured";
+      const search = document.getElementById("productSearchInput");
+      const sort = document.getElementById("sortSelect");
+      if (search) search.value = "";
+      if (sort) sort.value = "featured";
       filterByCategory("All");
     }
 
     function renderProducts() {
-      const q = (document.getElementById("productSearchInput").value || "").trim().toLowerCase();
-      const sort = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultCount = document.getElementById("resultCount");
+      const query = (document.getElementById("productSearchInput")?.value || "").trim().toLowerCase();
+      const sort = document.getElementById("sortSelect")?.value || "featured";
 
       let list = PRODUCTS.filter((p) => {
         const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const hay = `${p.name} ${p.category} ${getProductBullets(p).join(" ")}`.toLowerCase();
-        return matchCat && (!q || hay.includes(q));
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
       });
 
       if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
       if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
-      if (sort === "discount") list.sort((a, b) => getDiscountPct(b) - getDiscountPct(a));
+      if (sort === "discount") list.sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a));
 
-      const maxPct = Math.max(0, ...PRODUCTS.map(getDiscountPct));
-      document.getElementById("maxDiscountPercent").textContent = `${maxPct}%`;
-      document.getElementById("resultCount").textContent = `Showing ${list.length} products`;
-
-      const grid = document.getElementById("productsGrid");
-      const empty = document.getElementById("emptyState");
+      if (resultCount) {
+        resultCount.textContent = `Showing ${list.length} product${list.length === 1 ? "" : "s"}`;
+      }
 
       if (!list.length) {
         grid.innerHTML = "";
-        empty.classList.remove("hidden");
+        emptyState.classList.remove("hidden");
         return;
       }
-      empty.classList.add("hidden");
+      emptyState.classList.add("hidden");
 
       grid.innerHTML = list.map((p) => {
-        const pct = getDiscountPct(p);
-        const bullets = getProductBullets(p).slice(0, 3);
+        const disc = getDiscountPercent(p);
+        const count = (p.images && p.images.length) ? p.images.length : 1;
         return `
-          <article class="product-card bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
-            <button type="button" onclick="openProductModal('${p.id}')" class="relative bg-slate-100 aspect-[4/3] w-full overflow-hidden">
-              <img src="${p.image || FALLBACK_IMAGE}" alt="${p.name}" onerror="this.src='${FALLBACK_IMAGE}'" class="w-full h-full object-contain p-2" />
-              ${pct ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amberbrand-500 text-navy-950 text-[10px] font-extrabold">-${pct}%</span>` : ""}
+          <article class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
+            <button type="button" onclick="openProductModal('${p.id}')" class="bg-slate-100 h-44 p-3 flex items-center justify-center relative">
+              <img src="${p.image || FALLBACK_IMAGE}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${p.name}" class="w-full h-full object-contain" />
+              ${disc ? `<span class="absolute top-2 left-2 bg-amberbrand-500 text-navy-950 text-[10px] font-extrabold px-2 py-0.5 rounded">-${disc}%</span>` : ""}
+              ${count > 1 ? `<span class="absolute bottom-2 right-2 bg-navy-900/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded">${count} photos</span>` : ""}
             </button>
-            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-tealbrand-700">${p.category}</span>
-                <h3 onclick="openProductModal('${p.id}')" class="cursor-pointer font-display font-bold text-xs sm:text-sm text-navy-900 line-clamp-2 leading-snug hover:text-tealbrand-700">${p.name}</h3>
-                <ul class="space-y-1 text-[11px] sm:text-xs text-slate-600">
-                  ${bullets.map((b) => `<li class="flex items-start gap-1.5"><span class="text-tealbrand-600 font-bold">•</span><span class="line-clamp-1">${b}</span></li>`).join("")}
-                </ul>
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[10px] font-bold uppercase text-tealbrand-700">${p.category}</div>
+                <h3 class="font-display text-sm font-bold text-navy-900 line-clamp-2 mt-0.5">${p.name}</h3>
               </div>
-              <div class="space-y-2 pt-2 border-t border-slate-100">
-                <div class="flex items-baseline gap-1.5 flex-wrap">
-                  <span class="font-display font-extrabold text-sm sm:text-base text-amberbrand-600">${formatLKR(p.price)}</span>
-                  ${p.compareAtPrice ? `<span class="text-[11px] text-slate-400 line-through">${formatLKR(p.compareAtPrice)}</span>` : ""}
+              <div class="space-y-2">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-display text-sm font-extrabold text-amberbrand-600">${formatLKR(p.price)}</span>
+                  ${p.compareAtPrice ? `<span class="text-xs text-slate-400 line-through">${formatLKR(p.compareAtPrice)}</span>` : ""}
                 </div>
-                <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs py-2 rounded-lg transition">Add to Cart</button>
+                <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold py-2 rounded-lg transition">
+                  Add to Cart
+                </button>
               </div>
             </div>
           </article>
@@ -836,103 +909,75 @@
       }).join("");
     }
 
-    function openProductModal(id) {
-      const p = PRODUCTS.find((item) => item.id === id);
-      if (!p) return;
-      const pct = getDiscountPct(p);
-      document.getElementById("modalImage").src = p.image || FALLBACK_IMAGE;
-      document.getElementById("modalCategory").textContent = p.category;
-      document.getElementById("modalDiscountBadge").textContent = pct ? `Save ${pct}%` : "Best Value";
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalPrice").textContent = formatLKR(p.price);
-      document.getElementById("modalComparePrice").textContent = p.compareAtPrice ? formatLKR(p.compareAtPrice) : "";
-      document.getElementById("modalBullets").innerHTML = getProductBullets(p).map((b) => `<li>${b}</li>`).join("");
-      document.getElementById("modalAddBtn").onclick = () => { addToCart(p.id); closeProductModal(); };
-      document.getElementById("productModal").classList.remove("hidden");
-    }
-
-    function closeProductModal() {
-      document.getElementById("productModal").classList.add("hidden");
-    }
-
-    function addToCart(id) {
-      const p = PRODUCTS.find((item) => item.id === id);
-      if (!p) return;
-      const found = cart.find((item) => item.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
       saveCart();
-      showToast(`${p.name} added to cart`);
+      renderCart();
+      showToast(`Added ${product.name}`);
     }
 
-    function updateQty(id, delta) {
-      const item = cart.find((i) => i.id === id);
+    function updateQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== productId);
       saveCart();
+      renderCart();
     }
 
     function clearCart() {
-      if (!cart.length) return;
       cart = [];
       saveCart();
-      showToast("Cart cleared");
-    }
-
-    function saveCart() {
-      localStorage.setItem(STORE_CONFIG.cartStorageKey, JSON.stringify(cart));
       renderCart();
     }
 
     function renderCart() {
-      const { count, subtotal, delivery, total } = getCartTotals();
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR ? 0 : STORE_CONFIG.deliveryFeeLKR;
+      const total = subtotal + delivery;
 
       document.getElementById("cartCountBadge").textContent = count;
-      document.getElementById("cartHeaderSubtitle").textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      document.getElementById("cartHeaderSubtitle").textContent = `${count} item${count === 1 ? "" : "s"}`;
       document.getElementById("cartSubtotal").textContent = formatLKR(subtotal);
-      document.getElementById("cartDelivery").textContent = delivery === 0 && subtotal > 0 ? "FREE" : formatLKR(delivery);
+      document.getElementById("cartDelivery").textContent = subtotal === 0 ? formatLKR(0) : (delivery === 0 ? "FREE" : formatLKR(delivery));
       document.getElementById("cartTotal").textContent = formatLKR(total);
-      document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
 
       const remaining = Math.max(0, STORE_CONFIG.freeDeliveryThresholdLKR - subtotal);
       const pct = Math.min(100, Math.round((subtotal / STORE_CONFIG.freeDeliveryThresholdLKR) * 100));
       document.getElementById("freeDeliveryBar").style.width = `${pct}%`;
-      document.getElementById("freeDeliveryBanner").textContent = subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR
-        ? "Unlocked: FREE islandwide delivery!"
-        : `Add ${formatLKR(remaining)} more for FREE islandwide delivery.`;
+      document.getElementById("freeDeliveryBanner").textContent =
+        subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR
+          ? "Unlocked: FREE islandwide delivery!"
+          : `Add ${formatLKR(remaining)} more for FREE islandwide delivery`;
 
-      document.getElementById("cartItemsContainer").innerHTML = cart.length
-        ? cart.map((i) => `
-            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="min-w-0">
-                <p class="text-xs sm:text-sm font-bold text-navy-900 truncate">${i.name}</p>
-                <p class="text-xs text-amberbrand-600 font-semibold">${formatLKR(i.price * i.qty)}</p>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="updateQty('${i.id}', -1)" class="w-7 h-7 rounded bg-white border border-slate-300 font-bold hover:bg-slate-100">−</button>
-                <span class="text-xs font-bold px-1">${i.qty}</span>
-                <button type="button" onclick="updateQty('${i.id}', 1)" class="w-7 h-7 rounded bg-white border border-slate-300 font-bold hover:bg-slate-100">+</button>
-              </div>
-            </div>
-          `).join("")
-        : `<p class="text-sm text-slate-500 text-center py-8">Your cart is empty.</p>`;
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBtn = document.getElementById("proceedCheckoutBtn");
+      checkoutBtn.disabled = cart.length === 0;
 
-      const lines = cart.map((i) => `- ${i.name} x${i.qty} (${formatLKR(i.price * i.qty)})`).join("\n");
-      const msg = encodeURIComponent(`Hello curavex.lk, COD Order:\n${lines}\nDelivery: ${delivery === 0 && subtotal > 0 ? "FREE" : formatLKR(delivery)}\nTotal: ${formatLKR(total)}`);
-      document.getElementById("checkoutWhatsAppBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`;
-    }
+      if (!cart.length) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">Your cart is empty.</p>`;
+        return;
+      }
 
-    function sendQuickWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById("qmName").value.trim();
-      const district = document.getElementById("qmDistrict").value.trim();
-      const message = document.getElementById("qmMessage").value.trim();
-      const text = encodeURIComponent(
-        `Hello curavex.lk,\nName: ${name}\nCity / District: ${district}\nInquiry: ${message}`
-      );
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${text}`, "_blank", "noopener,noreferrer");
-      showToast("Opening WhatsApp with your message...");
+      container.innerHTML = cart.map((item) => `
+        <div class="flex items-center gap-3 border border-slate-200 rounded-xl p-3">
+          <img src="${item.image || FALLBACK_IMAGE}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${item.name}" class="w-14 h-14 object-contain bg-slate-100 rounded-lg p-1" />
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-bold text-navy-900 truncate">${item.name}</div>
+            <div class="text-xs text-slate-500">${formatLKR(item.price)} each</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded bg-slate-100 font-bold">-</button>
+            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded bg-slate-100 font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function openCartDrawer() {
@@ -945,13 +990,105 @@
       document.getElementById("cartDrawer").classList.add("translate-x-full");
     }
 
+    /* Multi-image gallery & zoom */
+    function resetModalZoom() {
+      const stage = document.getElementById("modalZoomStage");
+      const img = document.getElementById("modalImage");
+      const btn = document.getElementById("modalZoomBtn");
+      stage.classList.remove("is-zoomed");
+      img.style.transformOrigin = "center center";
+      btn.textContent = "Zoom In";
+    }
+
+    function toggleImageZoom(event) {
+      const stage = document.getElementById("modalZoomStage");
+      const btn = document.getElementById("modalZoomBtn");
+      const willZoom = !stage.classList.contains("is-zoomed");
+      stage.classList.toggle("is-zoomed", willZoom);
+      btn.textContent = willZoom ? "Zoom Out" : "Zoom In";
+      if (willZoom && event) panZoomImage(event);
+      else document.getElementById("modalImage").style.transformOrigin = "center center";
+    }
+
+    function panZoomImage(event) {
+      const stage = document.getElementById("modalZoomStage");
+      if (!stage.classList.contains("is-zoomed")) return;
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+      document.getElementById("modalImage").style.transformOrigin = `${x}% ${y}%`;
+    }
+
+    function setModalImage(index) {
+      if (!modalImages.length) return;
+      modalImageIndex = (index + modalImages.length) % modalImages.length;
+      const img = document.getElementById("modalImage");
+      img.src = modalImages[modalImageIndex] || FALLBACK_IMAGE;
+      resetModalZoom();
+      document.querySelectorAll("#modalThumbs button").forEach((b, i) => {
+        b.className = `w-14 h-14 shrink-0 rounded-lg border-2 p-1 bg-slate-50 ${
+          i === modalImageIndex ? "border-amberbrand-500" : "border-slate-200 hover:border-slate-400"
+        }`;
+      });
+    }
+
+    function stepModalImage(delta) {
+      setModalImage(modalImageIndex + delta);
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+
+      modalImages = (Array.isArray(p.images) && p.images.length) ? p.images : [p.image || FALLBACK_IMAGE];
+      const thumbs = document.getElementById("modalThumbs");
+      const prevBtn = document.getElementById("modalPrevBtn");
+      const nextBtn = document.getElementById("modalNextBtn");
+
+      if (modalImages.length > 1) {
+        prevBtn.classList.remove("hidden");
+        nextBtn.classList.remove("hidden");
+        thumbs.classList.remove("hidden");
+        thumbs.innerHTML = modalImages.map((src, i) => `
+          <button type="button" onclick="setModalImage(${i})" class="w-14 h-14 shrink-0 rounded-lg border-2 p-1 bg-slate-50 border-slate-200">
+            <img src="${src}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${p.name} view ${i + 1}" class="w-full h-full object-contain" />
+          </button>
+        `).join("");
+      } else {
+        prevBtn.classList.add("hidden");
+        nextBtn.classList.add("hidden");
+        thumbs.classList.add("hidden");
+        thumbs.innerHTML = "";
+      }
+
+      setModalImage(0);
+
+      const disc = getDiscountPercent(p);
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalDiscountBadge").textContent = disc ? `${disc}% OFF` : "COD";
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = formatLKR(p.price);
+      document.getElementById("modalComparePrice").textContent = p.compareAtPrice ? formatLKR(p.compareAtPrice) : "";
+      document.getElementById("modalBullets").innerHTML = (p.bullets || []).map((b) => `<li>${b}</li>`).join("");
+      document.getElementById("modalAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeProductModal();
+      };
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function closeProductModal() {
+      resetModalZoom();
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
     function openCheckoutModal() {
       if (!cart.length) return;
-      const { subtotal, delivery, total } = getCartTotals();
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR ? 0 : STORE_CONFIG.deliveryFeeLKR;
       document.getElementById("coSubtotal").textContent = formatLKR(subtotal);
       document.getElementById("coDelivery").textContent = delivery === 0 ? "FREE" : formatLKR(delivery);
-      document.getElementById("coTotal").textContent = formatLKR(total);
-      closeCartDrawer();
+      document.getElementById("coTotal").textContent = formatLKR(subtotal + delivery);
       document.getElementById("checkoutModal").classList.remove("hidden");
     }
 
@@ -959,74 +1096,63 @@
       document.getElementById("checkoutModal").classList.add("hidden");
     }
 
-    function submitCheckout(e) {
-      e.preventDefault();
+    function submitCheckout(event) {
+      event.preventDefault();
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const district = document.getElementById("custDistrict").value.trim();
       const address = document.getElementById("custAddress").value.trim();
-      const { delivery, total } = getCartTotals();
-      const lines = cart.map((i) => `- ${i.name} x${i.qty} (${formatLKR(i.price * i.qty)})`).join("\n");
-      const msg = encodeURIComponent(
-        `NEW COD ORDER — curavex.lk\n` +
-        `Name: ${name}\nPhone: ${phone}\nDistrict: ${district}\nAddress: ${address}\n\n` +
-        `Items:\n${lines}\nDelivery: ${delivery === 0 ? "FREE" : formatLKR(delivery)}\nTotal Payable: ${formatLKR(total)}`
-      );
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
-      closeCheckoutModal();
-      showToast("Order ready in WhatsApp!");
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR ? 0 : STORE_CONFIG.deliveryFeeLKR;
+      const total = subtotal + delivery;
+
+      const itemsText = cart.map((i) => `- ${i.name} x${i.qty} (${formatLKR(i.price * i.qty)})`).join("\n");
+      const msg = [
+        "New COD Order — curavex.lk",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `District: ${district}`,
+        `Address: ${address}`,
+        "Items:",
+        itemsText,
+        `Subtotal: ${formatLKR(subtotal)}`,
+        `Delivery: ${delivery === 0 ? "FREE" : formatLKR(delivery)}`,
+        `COD Payable: ${formatLKR(total)}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function sendQuickWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById("qmName").value.trim();
+      const district = document.getElementById("qmDistrict").value.trim();
+      const message = document.getElementById("qmMessage").value.trim();
+      const text = `Hello curavex.lk,\nName: ${name}\nDistrict: ${district}\nMessage: ${message}`;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
     function printInvoice() {
-      const name = document.getElementById("custName").value.trim() || "Customer";
-      const phone = document.getElementById("custPhone").value.trim() || "-";
-      const address = document.getElementById("custAddress").value.trim() || "-";
-      const { subtotal, delivery, total } = getCartTotals();
-      const rows = cart.map((i) => `
-        <tr class="border-b border-slate-200">
-          <td class="py-2">${i.name}</td>
-          <td class="py-2 text-center">${i.qty}</td>
-          <td class="py-2 text-right">${formatLKR(i.price * i.qty)}</td>
-        </tr>
-      `).join("");
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= STORE_CONFIG.freeDeliveryThresholdLKR ? 0 : STORE_CONFIG.deliveryFeeLKR;
+      const total = subtotal + delivery;
+      const rows = cart.map((i) => `<tr><td>${i.name}</td><td>${i.qty}</td><td>${formatLKR(i.price * i.qty)}</td></tr>`).join("");
       document.getElementById("invoicePrintArea").innerHTML = `
-        <div class="max-w-xl mx-auto space-y-4">
-          <div class="flex justify-between items-center border-b pb-3">
-            <h1 class="text-2xl font-extrabold">curavex.lk</h1>
-            <span class="text-xs font-bold uppercase">COD Order Summary</span>
-          </div>
-          <div class="text-xs space-y-1">
-            <div><strong>Customer:</strong> ${name}</div>
-            <div><strong>Phone:</strong> ${phone}</div>
-            <div><strong>Address:</strong> ${address}</div>
-          </div>
-          <table class="w-full text-sm">
-            <thead><tr class="border-b-2 text-left"><th class="py-2">Item</th><th class="py-2 text-center">Qty</th><th class="py-2 text-right">Amount</th></tr></thead>
+        <div style="padding:24px;font-family:Inter,sans-serif;">
+          <h2>curavex.lk — COD Invoice</h2>
+          <table border="1" cellpadding="8" cellspacing="0" width="100%">
+            <thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
-          <div class="text-sm space-y-1 text-right pt-2">
-            <div>Subtotal: ${formatLKR(subtotal)}</div>
-            <div>Delivery: ${delivery === 0 ? "FREE" : formatLKR(delivery)}</div>
-            <div class="text-base font-extrabold">Total Payable: ${formatLKR(total)}</div>
-          </div>
+          <p><strong>Subtotal:</strong> ${formatLKR(subtotal)} | <strong>Delivery:</strong> ${delivery === 0 ? "FREE" : formatLKR(delivery)} | <strong>Total:</strong> ${formatLKR(total)}</p>
         </div>
       `;
       window.print();
     }
 
-    function showToast(text) {
-      const el = document.getElementById("toast");
-      document.getElementById("toastText").textContent = text;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
-    }
-
-    const baseWa = `https://wa.me/${STORE_CONFIG.whatsappNumber}`;
-    document.getElementById("headerWhatsAppLink").href = baseWa;
-    document.getElementById("midBannerWhatsApp").href = baseWa;
-    document.getElementById("supportWhatsAppRow").href = baseWa;
-
+    loadCart();
+    updateWhatsAppLinks();
     renderProducts();
     renderCart();
   </script>
