@@ -32,61 +32,64 @@
     }
 
     .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      flex-shrink: 0;
-      background: transparent;
-      border: 0;
-      padding: 0;
-    }
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;            /* gives slightly wider spacing like your pic */
+  text-decoration: none;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
 
-    /* Matched to stacked brand-name + brand-tld height */
-    .site-logo {
-      height: 56px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      background: transparent;
-      mix-blend-mode: lighten;
-      display: block;
-    }
+.site-logo {
+  height: 78px;         /* desktop: taller than the stacked text */
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: lighten;
+  display: block;
+}
 
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      line-height: 1;
-    }
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
 
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-weight: 800;
-      font-size: 28px;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-    }
+.brand-name {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
 
-    .brand-tld {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: #F2992E;
-      margin-top: 3px;
-    }
+.brand-tld {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #F2992E;
+  margin-top: 3px;
+}
 
-    @media (max-width: 600px) {
-      .site-logo {
-        height: 44px;
-      }
-      .brand-name {
-        font-size: 22px;
-      }
-      .brand-tld {
-        font-size: 12px;
-      }
-    }
+@media (max-width: 600px) {
+  .brand-lockup {
+    gap: 10px;
+  }
+  .site-logo {
+    height: 56px;       /* mobile: scaled up proportionally */
+  }
+  .brand-name {
+    font-size: 22px;
+  }
+  .brand-tld {
+    font-size: 12px;
+  }
+}
+
 
     .offer-ticker-track {
       display: flex;
@@ -161,7 +164,7 @@
   <header class="site-header text-white z-30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
       <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
-        <img src="" alt="Curavex.lk Logo" class="site-logo" />
+        <img src="./logo_only.png" alt="Curavex.lk Logo" class="site-logo" />
         <span class="brand-wordmark">
           <span class="brand-name">curavex</span>
           <span class="brand-tld">.lk</span>
@@ -378,7 +381,7 @@
   <footer class="site-header text-slate-400 py-7 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <a href="index.html" class="brand-lockup" aria-label="Curavex.lk home">
-        <img src="" alt="Curavex.lk Logo" class="site-logo" />
+        <img src="./logo_only.png" alt="Curavex.lk Logo" class="site-logo" />
         <span class="brand-wordmark">
           <span class="brand-name">curavex</span>
           <span class="brand-tld">.lk</span>
